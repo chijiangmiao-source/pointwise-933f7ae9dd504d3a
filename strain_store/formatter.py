@@ -1,7 +1,6 @@
-from .packing import pack_values
-from .residue import WIDTH, remainder
+from .codec import encode_word
 
 
 def format_sector(values, measured):
-    data = pack_values(values) << WIDTH
-    return (data | remainder(data)).to_bytes(64, 'little')
+    word = encode_word(values, measured)
+    return word.to_bytes(64, 'little')
